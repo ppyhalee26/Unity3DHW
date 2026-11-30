@@ -1,0 +1,43 @@
+November 30 expandable reward verification
+2026-11-30T11:04:12
+PASS Nine distinct ScriptableObject reward assets are connected
+PASS Every reward has a title, description and icon
+PASS Three card roots have Button, Img_Icon and Text_Effort
+PASS Two initial slots and valid expansion prefab
+PASS Full health excludes instant healing
+PASS Random draw contains three distinct valid assets
+PASS Random selection pauses battle without changing phase
+PASS Card labels bind the selected asset
+PASS Successful selection consumes one reward and restores time
+PASS A second click after completion grants nothing
+PASS Duplicate asset entries collapse and unused cards hide
+PASS Real button event applies the configured damage delta
+PASS Two available rewards show exactly two cards
+PASS Empty reward pool skips safely and resumes battle
+PASS Healing restores 30 current HP
+PASS Max-health reward preserves missing-health amount
+PASS A pool containing only full-health healing never locks the game
+PASS An invalidated choice rerolls and skips without granting effects
+PASS Multi-level EXP queues two random choices
+PASS Queued choices keep battle paused
+PASS Last queued reward restores the prior half-speed time
+PASS Manual pause defers random rewards
+PASS Two attack-speed rewards multiply by 0.9 twice
+PASS Projectile speed and lifetime multiply by 1.2 twice
+PASS Range and movement rewards add their fixed deltas
+PASS Existing weapons read live attack-speed and range bonuses
+PASS Repeated real firing resets pooled damage, speed and lifetime from base values
+PASS Rewards leave projectile templates unchanged
+PASS Expanded range finds a real enemy beyond the original search radius
+PASS Later upgrades do not alter airborne projectiles
+PASS Weapon expansion caps at eight including initial slots
+PASS New weapons join session tracking and inherit current bonuses
+PASS All six new slots actually fire pooled projectiles with inherited damage, speed and lifetime
+PASS Expanded slots retain the configured circular layout
+PASS Capped slot-only pool skips without pausing forever
+PASS Attack-speed percentages at or above 100 are rejected
+PASS Attack speed respects multiplier and interval floors
+PASS Repeated random draws offer different reward assets
+PASS Victory cancels random rewards and blocks late clicks
+TOTAL 39 PASS, 0 FAIL
+COMPLETE

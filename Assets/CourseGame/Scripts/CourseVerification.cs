@@ -16,7 +16,12 @@ namespace CourseGame
         const string Path="CourseGameVerification/PlayMode-results-v02.txt";
         int passed,failed;
         void Check(bool ok,string name) { if(ok)passed++;else failed++;File.AppendAllText(Path,(ok?"PASS ":"FAIL ")+name+"\n"); }
-        static void ClickReward(LevelUpRewardController rewards,string name) => rewards.Panel.transform.Find("UpgradeCard/"+name).GetComponent<Button>().onClick.Invoke();
+        static void ClickReward(LevelUpRewardController rewards,string name)
+        {
+            var stat=name=="Button_Health"?UpgradeStat.MaxHealth:name=="Button_Damage"?UpgradeStat.Damage:UpgradeStat.MoveSpeed;
+            int i=rewards.Choices.ToList().FindIndex(r=>r is StatUpgradeReward sr && sr.Stat==stat);
+            rewards.Panel.transform.Find("UpgradeCard/"+new[]{"Button_Health","Button_Damage","Button_MoveSpeed"}[i]).GetComponent<Button>().onClick.Invoke();
+        }
         IEnumerator Start()
         {
             File.WriteAllText(Path,"Last Signal November 23 upgrade-choice verification\n"+DateTime.Now.ToString("s")+"\n");
@@ -25,6 +30,8 @@ namespace CourseGame
             Check(s && gm,"Session and GameManager initialized");
             yield return null;
             var rewards=s.rewards;var upgradeStats=s.player.GetComponent<PlayerUpgradeStats>();
+            var poolField=typeof(LevelUpRewardController).GetField("rewards",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            poolField.SetValue(rewards,rewards.RewardPool.Where(r=>r is StatUpgradeReward sr && (sr.Stat==UpgradeStat.MaxHealth || sr.Stat==UpgradeStat.Damage || sr.Stat==UpgradeStat.MoveSpeed)).ToList());
             int levelNotifications=0;s.player.LevelChanged+=_=>levelNotifications++;
             Check(rewards && upgradeStats && rewards.PendingRewards==0 && !rewards.Panel.activeSelf,"Upgrade controller starts with hidden panel and no pending choices");
             Check(FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() && s.GetComponent<CourseHUD>().playerCanvas.GetComponent<GraphicRaycaster>(),"Interactive upgrade UI has an EventSystem and raycaster");

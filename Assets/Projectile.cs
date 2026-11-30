@@ -12,6 +12,8 @@ public sealed class Projectile : MonoBehaviour
 
     [SerializeField, Min(0.01f)]
     private float lifetime = 5f;
+    public float Lifetime => lifetime;
+    public void SetLifetime(float value) { lifetime = Mathf.Max(.01f, value); remainingLifetime = lifetime; }
 
     [Header("Hit")]
     [SerializeField]

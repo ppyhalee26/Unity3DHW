@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "unity": "6000.6.2f1",
+  "scene": "Assets/CourseGame/Generated/LastSignal_v02.unity",
+  "reports": {
+    "PlayMode-results-v02.txt": {
+      "passed": 107,
+      "failed": 0,
+      "complete": true
+    },
+    "Rewards1130-results.txt": {
+      "passed": 39,
+      "failed": 0,
+      "complete": true
+    }
+  },
+  "passed": 146,
+  "failed": 0,
+  "runtime_errors": 0,
+  "native_mouse_check": "Weapon-slot card added third slot, closed panel and resumed battle. Restart returned to welcome.",
+  "limits": [
+    "Unity Editor on Windows only",
+    "No new full 180-second endurance run",
+    "No standalone build or other input devices tested"
+  ]
+}

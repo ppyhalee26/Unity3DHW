@@ -28,8 +28,12 @@ public sealed class WeaponSlot : MonoBehaviour
     private PlayerUpgradeStats playerUpgradeStats;
     private readonly Collider[] targetBuffer = new Collider[128];
     public int ShotsFired { get; private set; }
+    public bool HasValidTemplate => projectileTemplate && projectileTemplate.GetComponent<Rigidbody>();
+    public float EffectiveAttackInterval => Mathf.Max(.01f, attackInterval * (playerUpgradeStats ? playerUpgradeStats.AttackIntervalMultiplier : 1));
+    public float EffectiveAttackRange => attackRange + (playerUpgradeStats ? playerUpgradeStats.RangeBonus : 0);
+    public float EffectiveProjectileSpeed => projectileSpeed * (playerUpgradeStats ? playerUpgradeStats.ProjectileSpeedMultiplier : 1);
     public float AttackInterval => attackInterval;
-    public void SetAttackInterval(float value) => attackInterval = Mathf.Max(0.08f, value);
+    public void SetAttackInterval(float value) => attackInterval = Mathf.Max(0.01f, value);
 
     private void Awake()
     {
@@ -89,12 +93,12 @@ public sealed class WeaponSlot : MonoBehaviour
         }
 
         Fire(target);
-        nextAttackTime = Time.time + attackInterval;
+        nextAttackTime = Time.time + EffectiveAttackInterval;
     }
 
     private Transform FindNearestTarget()
     {
-        int count = Physics.OverlapSphereNonAlloc(transform.position, attackRange, targetBuffer);
+        int count = Physics.OverlapSphereNonAlloc(transform.position, EffectiveAttackRange, targetBuffer);
         Transform nearestTarget = null;
         float nearestDistanceSqr = float.MaxValue;
 
@@ -149,6 +153,7 @@ public sealed class WeaponSlot : MonoBehaviour
             return;
         }
 
+        projectile.SetLifetime(projectileTemplate.Lifetime * (playerUpgradeStats ? playerUpgradeStats.ProjectileLifetimeMultiplier : 1));
         projectile.SetDamage(projectileTemplate.Damage + (playerUpgradeStats != null ? playerUpgradeStats.DamageBonus : 0f));
 
         if (!projectile.TryGetComponent(out Rigidbody projectileRigidbody))
@@ -158,7 +163,7 @@ public sealed class WeaponSlot : MonoBehaviour
             return;
         }
 
-        projectileRigidbody.linearVelocity = direction * projectileSpeed;
+        projectileRigidbody.linearVelocity = direction * EffectiveProjectileSpeed;
         ShotsFired++;
     }
 

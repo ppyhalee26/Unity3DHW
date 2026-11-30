@@ -1,0 +1,62 @@
+[
+  {
+    "path": "Unity6_3D_ExpandableRewards_Code.zip",
+    "sha256": "be80866a7ada93787e694009cf30fcb1d74413deef8fc6a963bd2e20167d80ae"
+  },
+  {
+    "path": "Unity6_3D_ExpandableRewards_Lesson.pptx",
+    "sha256": "93d89cdcf82038ad28b2e6a8700f073c177429ce4cd931cc73a41cae474fb934"
+  },
+  {
+    "path": "Unity6_3D_Part2.zip",
+    "sha256": "ccdea9ad750bd44f8c1a689121d754195089d518330643b2a899a86c7af60e58"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/ExampleCombinedReward.cs",
+    "sha256": "c1c94dfced7f678301551a425fdf2029d848397251c4a5e9a1151f17d91b1b5b"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/LevelUpRewardController.cs",
+    "sha256": "709f8c6a94fec78aecf7738340e38424e777352b442442204ead42a1aaef827a"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/PlayerUpgradeStats.cs",
+    "sha256": "afe82ddf5b2df71ddcb3868b41b3c70d9ed764682621e7ba8575152f56590550"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/Projectile.cs",
+    "sha256": "5c98dc156156a1a6cb0979215b6f00d0ef0e0505324a97294a89b3adc4a1df1e"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/StatUpgradeReward.cs",
+    "sha256": "e8422559e8d6169bf6719a750f5d668e6ebef0f6002b7ab35284973ef3049f44"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/UpgradeReward.cs",
+    "sha256": "24f89c1ab5cd719c5624d2d5b78635b93a72ae448d8ac0b0f98e8c02d66810e9"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/WeaponSlot.cs",
+    "sha256": "206ef851429afcc74d023c35f1c85dc72fdaa20ea871136bcaaaeaa99d621c96"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/WeaponSlotController.cs",
+    "sha256": "1c3001623d86d476915ac8edf93477e62f5fbbcd75335cb59d27a7683522586f"
+  },
+  {
+    "path": "source/Unity6_3D_ExpandableRewards_Code/WeaponSlotUpgradeReward.cs",
+    "sha256": "409e02ecc9e2e21a0bf83c957dad68177ddde0086170b35e4d53cfc310c729ee"
+  },
+  {
+    "path": "source/Unity6_3D_Part2/LevelUpRewardController.cs",
+    "sha256": "7c5bef6fec7293cb4b26b71af4e4798ad037d02f729a2dab6075b28e649d90f7"
+  },
+  {
+    "path": "source/Unity6_3D_Part2/UpgradeReward.cs",
+    "sha256": "0a01b50a8cc15e7611a1e8cce9ca558dfa6f004cbcd42a41682a08a48605ac9c"
+  },
+  {
+    "path": "source/Unity6_3D_Part2/UpgradeRewardCard.cs",
+    "sha256": "8e318404ccb848d7dd33f0d40ddd9c107f05514baf1aaa446c5085e91eaf9d13"
+  }
+]

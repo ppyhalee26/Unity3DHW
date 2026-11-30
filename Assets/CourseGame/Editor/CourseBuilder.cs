@@ -21,6 +21,7 @@ namespace CourseGame.Editor
         const string Evidence = "CourseGameVerification";
         static string lastCommand = "";
         static bool verifyPending;
+        static bool verify1130Pending;
         static bool endurancePending;
         static CourseBuilder()
         {
@@ -33,6 +34,7 @@ namespace CourseGame.Editor
         {
             if(type==LogType.Error || type==LogType.Exception || type==LogType.Assert)
             {
+                if(EditorApplication.isPlaying) File.AppendAllText(Evidence+"/Runtime-errors-1130.txt", DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 File.AppendAllText(Evidence+"/Runtime-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 if(EditorApplication.isPlaying)File.AppendAllText(Evidence+"/PlayMode-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
             }
@@ -69,6 +71,7 @@ namespace CourseGame.Editor
                 SessionState.SetBool("CourseRewardDeathCheck",true);
                 s.Restart();
             }
+            if(verify1130Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1130Pending=false; CourseSession.Instance.gameObject.AddComponent<CourseRewardsVerification>(); }
             if(verifyPending && EditorApplication.isPlaying && CourseSession.Instance)
             {
                 verifyPending=false;
@@ -89,6 +92,8 @@ namespace CourseGame.Editor
                 if(cmd=="build") Build();
                 else if(cmd=="apply1019") ApplyOctober19();
                 else if(cmd=="apply1109") ApplyNovember9();
+                else if(cmd=="apply1130") CourseNovember30Builder.Apply();
+                else if(cmd=="verify1130") { File.WriteAllText(Evidence+"/Runtime-errors-1130.txt", "November 30 Play Mode runtime error capture\n"); verify1130Pending=true; if(!EditorApplication.isPlaying) { Open(); EditorApplication.isPlaying=true; } }
                 else if(cmd=="apply1123") ApplyNovember23();
                 else if(cmd=="open") Open();
                 else if(cmd=="play") { Open(); EditorApplication.isPlaying=true; }
@@ -278,7 +283,7 @@ namespace CourseGame.Editor
             File.WriteAllText(Evidence+"/Build-v01.txt","Build complete\nScene="+ScenePath+"\nModels=course characterMedium + floor detail\nAnimator=Idle/Run, no parameters/transitions\nGround=3x3, tile=12m\nWeapons=2 projectile templates\n");
             ApplyOctober19();
             ApplyNovember9();
-            ApplyNovember23();
+            CourseNovember30Builder.Apply();
         }
         [MenuItem("Course Game/Apply November 23 upgrade choices")]
         public static void ApplyNovember23()

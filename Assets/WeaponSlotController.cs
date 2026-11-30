@@ -21,7 +21,32 @@ public sealed class WeaponSlotController : MonoBehaviour
     [SerializeField]
     private bool rotateSlotsOutward = true;
 
+    [Header("武器槽位升級")]
+    [SerializeField, Tooltip("新增槽位時使用的武器 Prefab，須包含自己的投射物模板。")]
+    private WeaponSlot slotPrefab;
+
+    [SerializeField, Min(1), Tooltip("包含開場已有槽位在內的最大數量。")]
+    private int maxSlots = 8;
+
     private readonly List<WeaponSlot> weaponSlots = new();
+
+    public int SlotCount => weaponSlots.Count;
+    public bool CanAddSlot => Application.isPlaying && isActiveAndEnabled &&
+        slotPrefab != null && slotPrefab.gameObject.activeSelf && slotPrefab.enabled &&
+        slotPrefab.HasValidTemplate && weaponSlots.Count < maxSlots;
+
+    public bool TryAddSlot()
+    {
+        RefreshSlots();
+        if (!CanAddSlot) return false;
+
+        Instantiate(slotPrefab, transform, false);
+        RefreshSlots();
+        ApplyLayout();
+        if (CourseGame.CourseSession.Instance) CourseGame.CourseSession.Instance.weapons = weaponSlots.ToArray();
+        Debug.Log($"武器槽位增加，目前共有 {SlotCount} 個槽位。", this);
+        return true;
+    }
 
     private void Awake()
     {

@@ -95,6 +95,12 @@ namespace CourseGame
             NoticeUntil = Time.unscaledTime + 3.5f;
             if (!Muted) audioSource.PlayOneShot(levelSound);
         }
+        public void NotifyRewardChosen(string title)
+        {
+            Notice = "已選擇：" + title;
+            NoticeUntil = Time.unscaledTime + 3.5f;
+            if (!Muted) audioSource.PlayOneShot(levelSound);
+        }
         public void Finish(bool victory)
         {
             if (State == Phase.Defeat || State == Phase.Victory) return;

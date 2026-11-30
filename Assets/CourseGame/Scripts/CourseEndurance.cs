@@ -22,7 +22,7 @@ namespace CourseGame
             var kb=Keyboard.current;
             while(s.State==CourseSession.Phase.Playing)
             {
-                if(s.IsChoosingReward)s.rewards.Choose(PlayerUpgradeType.Damage);
+                if(s.IsChoosingReward)s.rewards.Choose(0);
                 int step=Mathf.FloorToInt(s.Elapsed/5f)%4;
                 if(step!=last){InputSystem.QueueStateEvent(kb,new KeyboardState(keys[step]));last=step;}
                 int mark=Mathf.FloorToInt(s.Elapsed/30);

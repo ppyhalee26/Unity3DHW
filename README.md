@@ -2,9 +2,9 @@
 
 Unity 6 俯視角生存遊戲。玩家在無限延伸的基地中移動，武器自動攻擊附近敵人；透過擊殺獲取 EXP、升級武器並回復生命，生存滿 180 秒完成撤離。
 
-本說明更新日期：2026-11-23。遊戲直接更新既有場景與 Prefab，主場景仍是 `LastSignal_v02.unity`。
+本說明更新日期：2026-11-30。遊戲直接更新既有場景與 Prefab，主場景仍是 `LastSignal_v02.unity`。
 
-GitHub：<https://github.com/ppyhalee26/Unity3DHW>。下載後由 Unity Hub 開啟倉庫根目錄；Library、Temp 等快取會由 Unity 自動建立。
+GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae107/unity3DHW>。下載後由 Unity Hub 開啟倉庫根目錄；Library、Temp 等快取會由 Unity 自動建立。
 
 ## 開啟專案
 
@@ -44,7 +44,29 @@ GitHub：<https://github.com/ppyhalee26/Unity3DHW>。下載後由 Unity Hub 開�
 - 投射物傷害 15、速度 18、射程 9.5，存活 1.6 秒後回池。
 - 真正擊殺一隻敵人取得 1 EXP；敵人超出範圍或主動回收不發放 EXP。
 - 首次升級需要 5 EXP；後續需求為 `ceil(前一級需求 × 1.1)`，未用完的 EXP 保留。
-- 每次升級暫停戰鬥，必須在生命、投射物傷害、移動速度中選一項。已移除原本自動增加射速與回復 18 生命的規則。
+- 每次升級暫停戰鬥，從有效獎勵池隨機抽出最多三項，選一項後繼續。已移除原本自動增加射速與回復 18 生命的規則。
+
+### 11/30 新增：可擴充獎勵池與圖示卡片
+
+| 獎勵 | 預設效果 |
+| --- | --- |
+| 生命強化 | 最大生命與目前生命 +20 |
+| 立即回血 | 回復目前生命 30，滿血不抽出 |
+| 傷害強化 | 新發射子彈傷害 +2 |
+| 移動強化 | 移速 +0.5 |
+| 攻速強化 | 攻擊間隔乘 0.9 |
+| 射程強化 | 索敵射程 +1 |
+| 彈速強化 | 新發射子彈速度乘 1.2 |
+| 子彈存活時間 | 新發射子彈壽命乘 1.2 |
+| 武器槽位 | 新增一個自動攻擊槽位，包含開場兩個在內最多八個 |
+
+獎勵定義存放在 `Assets/CourseGame/Generated/Rewards`，由 `UpgradeReward` ScriptableObject 及其子類別提供 Title、Icon、Description、CanApply、TryApply。八個 `StatUpgradeReward` 的 Stat／Delta 和槽位獎勵可在 Inspector 編輯；百分比填 10 或 20。每張卡片包含 Button、Img_Icon、Text_Effort，藍／橘圖示由專案產生。
+
+同一輪不重複抽到同一資產；不同資產可使用相同 Stat。有效選項只有一或兩個時隱藏多餘卡片；沒有可用獎勵時清空剩餘待選並恢復原時間倍率。多級升級每次選完後重新抽選，成功套用才扣次數。滿血不抽回血，槽位上限或無效 Prefab 不抽槽位。
+
+攻擊間隔與攻速倍率最低 0.01。加成保存在玩家本局元件中，獎勵資產不保存累積數值。`WeaponSlot` 每次發射都從模板重算傷害、壽命、彈速，既有與新增槽位共同讀取加成；新增槽位自動環形排列並納入 HUD 射擊數統計。重新開始會清除本局加成與新增槽位。
+
+要擴充現有屬性，建立另一個 Stat Upgrade 資產並加入 GameManager 上 LevelUpRewardController 的 Rewards 即可。複合獎勵範例 `ExampleCombinedReward` 已提供，但不加入預設九種獎勵；新增機制可繼承 UpgradeReward，不需改 UI 抽選控制器。教材提到的穿透射擊是延伸範例，本次未把它當成已提供的功能。
 
 ### 11/23 新增：升級三選一
 
@@ -54,7 +76,7 @@ GitHub：<https://github.com/ppyhalee26/Unity3DHW>。下載後由 Unity Hub 開�
 | 傷害強化 | 之後新發射的每發子彈傷害 +2 |
 | 移動強化 | 玩家移速 +0.5 |
 
-三個 Delta 位於玩家的 `PlayerUpgradeStats`，可在 Inspector 調整，允許重複選同一項。
+11/30 起，正式遊戲的 Delta 位於各獎勵資產；玩家上的舊三個 Delta 僅保留上一課的相容接口。不同次升級仍可重複取得同一獎勵。
 
 - `PlayerUnit.LevelChanged` 對每個真正增加的等級各發送一次事件。
 - 一次連升多級會累積待選次數，選完所有獎勵才恢復戰鬥。
@@ -144,7 +166,7 @@ flowchart LR
     GM --> XP[PlayerUnit / PlayerExperience]
     XP --> Growth[EnemyGrowthModule]
     XP --> Choices[LevelChanged / LevelUpRewardController]
-    Choices --> Rewards[PlayerUpgradeStats 三選一]
+    Choices --> Rewards[UpgradeReward 資產 / PlayerUpgradeStats]
     Death --> Recycle[DeadModule / EnemyPoolMember]
     Timer[SurvivalTimer] --> Session[CourseSession 撤離與結算]
     Timer --> UI[SurvivalTimerUI]
@@ -155,8 +177,10 @@ flowchart LR
 | `PlayerMovement` | Input System、CharacterController、重力與接地 |
 | `PlayerStatus`／`PlayerUnit` | 玩家生命、對外數值入口、死亡事件 |
 | `PlayerExperience` | EXP、等級、每級門檻 |
-| `PlayerUpgradeStats` | 三種獎勵 Delta、玩家屬性加成與 DamageBonus |
-| `LevelUpRewardController` | 待選佇列、三個按鈕、暫停恢復及 Game Over 優先處理 |
+| `PlayerUpgradeStats` | 本局傷害／射程加成、攻擊間隔／彈速／壽命倍率及玩家屬性接口 |
+| `UpgradeReward` / `StatUpgradeReward` / `WeaponSlotUpgradeReward` | 可編輯獎勵資產、條件篩選與多型套用 |
+| `UpgradeRewardCard` | 圖示、標題、效果說明與按鈕綁定 |
+| `LevelUpRewardController` | 待選佇列、有效資產隨機抽選、卡片、暫停恢復及 Game Over 優先處理 |
 | `EnemyStatus`／`EnemyUnit` | 敵人生命、傷害入口、死亡事件 |
 | `EnemyMovement`／`EnemyAttackModule` | Rigidbody 追蹤、接觸傷害與冷卻，提供速度／傷害設定接口 |
 | `EnemyGrowthModule` | 基礎能力快取、輪流成長、依等級重新計算 |
@@ -215,16 +239,19 @@ hw1012/
 | Unity6_3D_20261109.pptx／zip | 敵人輪流強化、Delta 參數、傷害／移速設定接口 |
 | Unity6_3D_20261109Time.pptx／zip | 生存計時器、死亡停表、MM:SS 顯示、事件解耦 |
 | Unity6_3D_20261123.pptx | 升級三選一、連升佇列、時間倍率恢復、傷害加成與結算優先 |
+| Unity6_3D_ExpandableRewards_Lesson.pptx / Code.zip / Part2.zip | 九種獎勵資產、隨機不重複三選一、武器槽位擴充、圖示卡片與擴充範例 |
 
 ## 驗證與限制
 
-本次 Unity Play Mode 檢查共 107 項通過、0 項失敗，涵蓋原有玩法、1～10 級敵人成長、物件池、計時，以及三選一按鈕、獨立加成、多級佇列、0.5 倍時間恢復、子彈傷害與死亡／勝利優先。另已用實際滑鼠點選傷害強化，確認面板關閉並恢復戰鬥。
+本次 Unity Play Mode 檢查共 146 項通過、0 項失敗（既有玩法回歸 107 項、11/30 獎勵擴充 39 項），涵蓋原有玩法、1～10 級敵人成長、物件池、計時，以及三選一按鈕、獨立加成、多級佇列、0.5 倍時間恢復、子彈傷害與死亡／勝利優先。新增獎勵測試包含 60 次子彈池重用，以及六個新增槽位的實際發射。
 
 測試證據：
 
-- `CourseGameVerification/PlayMode-results-v02.txt`：本次功能與既有玩法回歸檢查。
+- `CourseGameVerification/PlayMode-results-v02.txt`：既有玩法回歸檢查。
+- `CourseGameVerification/Rewards1130-results.txt`：11/30 九種獎勵、圖示卡片、隨機抽選、槽位與武器加成檢查。
+- `CourseGameVerification/Runtime-errors-1130.txt`：本次 Play Mode 錯誤擷取。
 - `CourseGameVerification/Verification-summary-v02.md`：驗證範圍與限制。
-- `CourseGameVerification/Game-preview-v01.png`：既有遊戲畫面紀錄。
+- `CourseGameVerification/Game-preview-v01.png`：11/30 隨機獎勵圖示卡片畫面；另已用滑鼠點選武器槽位，確認新增第三個槽位並恢復戰鬥。
 
 驗證在目前 Windows 電腦上的 Unity Editor Play Mode 進行。成長測試透過實際 `PlayerExperience` 加入 EXP 升級；勝利路徑採縮短目標時間測試，不能當成完整 180 秒的難度平衡驗收。`Endurance-v01.txt`／`Endurance-v02.txt` 是 10/12 的歷史三分鐘測試，不能代表本次擴充版已完成三分鐘耐久測試。
 
@@ -236,6 +263,6 @@ hw1012/
 - 演練長度：修改場景 `CourseSession.Duration`；生存時間與撤離倒數會沿用同一計時來源。
 - EXP 門檻：修改玩家 `PlayerExperience.First Level Requirement`。後續成長比例由 PlayerExperience 控制。
 - 生成難度：調整 `EnemySpawner.SetDifficulty()`，與 EnemyGrowthModule 的能力成長分開。
-- 升級選項：修改 `PlayerUpgradeStats`；場景接線由 **Course Game → Apply November 23 upgrade choices** 直接更新既有場景。
+- 升級選項：編輯 Rewards 內的資產及控制器的 Rewards 清單；場景接線由 **Course Game → Apply November 30 expandable rewards** 直接更新既有場景。已存在的獎勵資產自訂數值會保留。
 - 障礙物：修改 Ground Prefab 的 ObstacleNode 候選清單、種子與邊界距離。
 - 重新接線：**Course Game → Apply November 9 lessons to current scene** 會直接更新目前主場景與敵人 Prefab，不另存新版本。**Build Last Signal v02** 會重新產生整個場景；一般場景美術調整後不要隨意執行重建。

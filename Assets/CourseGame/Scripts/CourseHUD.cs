@@ -62,7 +62,7 @@ namespace CourseGame
             Text(new Rect(430,277,580,70),title,46,Color.white,TextAnchor.MiddleCenter);
             string body=s.State switch
             {
-                CourseSession.Phase.Welcome=>"在無限延伸的基地中生存 3 分鐘。\n武器自動鎖定敵人，移動時留意障礙物。\n升級時暫停，選擇生命、傷害或移動強化。",
+                CourseSession.Phase.Welcome=>"在無限延伸的基地中生存 3 分鐘。\n武器自動鎖定敵人，移動時留意障礙物。\n升級時暫停，從隨機獎勵中選一項強化。",
                 CourseSession.Phase.Paused=>"喘一口氣。\n按 ESC 或下方按鈕繼續演練。",
                 _=>$"生存時間  {Mathf.FloorToInt(s.Elapsed/60):00}:{Mathf.FloorToInt(s.Elapsed%60):00}\n擊殺  {s.Kills}    等級  {s.Level}    發射  {s.Shots}\n最佳擊殺紀錄  {s.BestKills}"
             };
