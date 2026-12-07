@@ -23,6 +23,26 @@ public sealed class Projectile : MonoBehaviour
     private float remainingLifetime;
     private bool isTerminated;
     private ProjectilePool projectilePool;
+    private IProjectileMovement movement;
+    public IProjectileMovement Movement => movement;
+    private AbilityContext ownerContext;
+    public void BindOwner(AbilityContext context) => ownerContext = context;
+    public void SetMovement(IProjectileMovement value)
+    {
+        movement?.End(projectileRigidbody);
+        movement = value;
+        movement?.Begin(projectileRigidbody);
+    }
+    private void FixedUpdate()
+    {
+        if (!isTerminated) movement?.Step(projectileRigidbody, Time.fixedDeltaTime);
+    }
+    private void OnDisable()
+    {
+        movement?.End(projectileRigidbody);
+        movement = null;
+        ownerContext = null;
+    }
 
     public void BindPool(ProjectilePool owner)
     {
@@ -108,6 +128,7 @@ public sealed class Projectile : MonoBehaviour
             return;
         }
 
+        ownerContext?.PublishDamageDealt(enemyUnit, actualDamage, enemyUnit.IsDead);
         Debug.Log(
             $"投射物對 {enemyUnit.name} 造成 {actualDamage} 點傷害。",
             this);

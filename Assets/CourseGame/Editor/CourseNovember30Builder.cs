@@ -80,7 +80,7 @@ namespace CourseGame.Editor
                 card.Bind(rewards[i]); button.gameObject.SetActive(true); cards[i] = card;
             }
             var so = new SerializedObject(controller);
-            Array(so.FindProperty("choiceCards"), cards); Array(so.FindProperty("rewards"), rewards); so.ApplyModifiedPropertiesWithoutUndo();
+            Array(so.FindProperty("choiceCards"), cards); Array(so.FindProperty("rewards"), rewards.Concat(controller.RewardPool.Where(r => r && !rewards.Contains(r))).ToArray()); so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(controller); EditorUtility.SetDirty(slots);
             EditorSceneManager.MarkSceneDirty(session.gameObject.scene);
             if (!EditorSceneManager.SaveScene(session.gameObject.scene)) throw new IOException("Scene save failed.");

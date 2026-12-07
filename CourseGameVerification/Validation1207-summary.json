@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "unity": "6000.6.2f1",
+  "scene": "Assets/CourseGame/Generated/LastSignal_v02.unity",
+  "reports": {
+    "PlayMode-results-v02.txt": {
+      "passed": 107,
+      "failed": 0,
+      "complete": true,
+      "sha256": "471f90627935d0540340f201510c054a78652f950a8727f9da365becb42f0bd2"
+    },
+    "Rewards1130-results.txt": {
+      "passed": 39,
+      "failed": 0,
+      "complete": true,
+      "sha256": "a5e1258301180d9d3a0de60876fd10601fdc9a1a472c2f2a6b73338fec2b1a23"
+    },
+    "Abilities1207-results.txt": {
+      "passed": 47,
+      "failed": 0,
+      "complete": true,
+      "sha256": "7522180b9215fbfcd301fcf9754af7d2356590933d2e6af78b009ab1c215052a"
+    }
+  },
+  "passed": 193,
+  "failed": 0,
+  "runtime_error_capture_lines": 1,
+  "sources": "Documentation/Course1207-source-inventory.json",
+  "video": "Skipped at user request",
+  "latest_interface": "Standalone SpecialAbilityData.cs derives UpgradeReward; legacy wrapper retained",
+  "native_smoke": "Forced demo draw, real mouse orbit selection, actual orbit gameplay observed, reset to welcome; no score writes",
+  "screenshots": [
+    "Game-preview-v01.png",
+    "Orbit-preview-1207.png"
+  ],
+  "limits": [
+    "Windows Unity Editor only",
+    "No fresh full 180-second endurance or standalone build",
+    "Seeded first-draw samples verify trend, not exact three-card appearance probability"
+  ]
+}

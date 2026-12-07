@@ -78,12 +78,12 @@ public sealed class LevelUpRewardController : MonoBehaviour
     {
         candidates.Clear(); choices.Clear();
         foreach(var reward in rewards)
-            if(reward && reward.CanApply(upgradeStats) && !candidates.Contains(reward)) candidates.Add(reward);
+            if(reward && reward.Weight > 0 && reward.CanApply(upgradeStats) && !candidates.Contains(reward)) candidates.Add(reward);
         if(candidates.Count==0) { Cancel(true); return; }
         int count=Mathf.Min(3,candidates.Count);
         for(int i=0;i<count;i++)
         {
-            int index=Random.Range(0,candidates.Count);
+            int index=RewardWeightedPicker.PickIndex(candidates);
             choices.Add(candidates[index]); candidates.RemoveAt(index);
         }
         for(int i=0;i<3;i++)

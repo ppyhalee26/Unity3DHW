@@ -24,7 +24,8 @@ namespace CourseGame
             var s = CourseSession.Instance; s.VerificationRun = true;
             yield return null;
             var c = s.rewards; var stats = s.player.GetComponent<PlayerUpgradeStats>();
-            var pool = c.RewardPool.ToList(); var slots = s.player.GetComponentInChildren<WeaponSlotController>();
+            var pool = c.RewardPool.Where(r => r is StatUpgradeReward || r is WeaponSlotUpgradeReward).ToList();
+            Set(c, "rewards", pool); var slots = s.player.GetComponentInChildren<WeaponSlotController>();
             var cards = Get<UpgradeRewardCard[]>(c, "choiceCards");
             Check(pool.Count == 9 && pool.Distinct().Count() == 9, "Nine distinct ScriptableObject reward assets are connected");
             Check(pool.All(r => r.Icon && !string.IsNullOrWhiteSpace(r.Title) && !string.IsNullOrWhiteSpace(r.Description)), "Every reward has a title, description and icon");

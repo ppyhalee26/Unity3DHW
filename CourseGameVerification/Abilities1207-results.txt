@@ -1,0 +1,52 @@
+December 7 abilities, projectile strategies and weighted rewards
+2026-12-07T12:44:10
+PASS Player has the generic ability manager and no acquired ability on start
+PASS Existing nine rewards and one orbit reward share the connected pool
+PASS Migrated ordinary rewards use weight 10 and orbit uses weight 1
+PASS Latest standalone SpecialAbilityData is a direct reward with an icon
+PASS Picker rejects null, empty and zero-weight-only candidate sets
+PASS Negative serialized weights are read as zero
+PASS Seeded 15000 first draws follow the configured 6:3:1 weight trend
+OBSERVATION seed=1207 n=15000 weights=6,3,1 counts=9006,4440,1554 (first draw, not three-card appearance probability)
+PASS Large integer weights do not overflow the total
+PASS Equal weights retain equal first-draw frequency
+PASS Weighted cards exclude zero weight and duplicate assets without replacement
+PASS Distinct assets with the same stat remain independent candidates
+PASS All-zero rewards skip and restore the prior time scale
+PASS Orbit reward with zero weight never appears despite valid ability parameters
+PASS A sole eligible special ability displays exactly one card
+PASS Null or missing runtime abilities cannot be acquired
+PASS Invalid ability parameters are excluded
+PASS Direct ability reward creates and activates its runtime
+PASS Acquired ability classes cannot be acquired twice through another asset
+PASS Legacy wrapper rewards still acquire a different ability type
+PASS Already acquired ability is filtered from weighted choices
+PASS Ability runtimes receive scaled gameplay ticks
+PASS Manual pause freezes ability ticks
+PASS Upgrade selection freezes ability ticks
+PASS Incoming damage modifiers apply in subscription order before actual HP loss
+PASS Incoming damage is clamped to zero after all modifiers
+PASS Disabling manager deactivates all runtime instances
+PASS Deactivated runtimes unsubscribe their event handlers
+PASS Re-enabled manager can acquire abilities again
+PASS Replacing movement ends old strategy before beginning new strategy
+PASS Projectile delegates physics steps to its strategy
+PASS Pool recycling ends movement and clears both strategy and owner context
+PASS Sixty pool reuses never retain an old owner or movement strategy
+PASS Actual weapon firing publishes player-source projectile with speed multiplier and default linear strategy
+PASS Player projectile publishes actual capped damage and kill flag then returns to pool
+PASS Unowned projectile hits do not publish player ability events
+PASS Orbit is acquired through weighted reward selection and excludes its own class afterward
+PASS Orbit runtime replaces movement through the generic event and keeps lifetime upgrades
+PASS Orbit projectile actually travels around the player at its configured radius
+PASS Orbit physics freezes during manual pause
+PASS Orbit center follows player movement
+PASS Orbit motion retains real enemy collision, damage and pool return
+PASS Obstacle impact still returns projectiles and clears custom movement
+PASS Disabling orbit unsubscribes and recycles its active shots
+PASS Firing after ability cleanup returns to the normal linear strategy
+PASS Victory deactivates ability runtimes and blocks further acquisition
+TOTAL 45 PASS, 0 FAIL
+PASS Restart resets ability ownership, player bonuses, HP, level and slot count while retaining the weighted pool
+PASS Death cancels acquired ability, pending choices and further acquisition
+COMPLETE

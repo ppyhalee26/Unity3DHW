@@ -31,6 +31,7 @@ public sealed class PlayerUpgradeStats : MonoBehaviour
             default: return false;
         }
     }
+    public PlayerAbilities Abilities => GetComponent<PlayerAbilities>();
     public float DamageBonus { get; private set; }
     public float RangeBonus { get; private set; }
     public float AttackIntervalMultiplier { get; private set; } = 1f;

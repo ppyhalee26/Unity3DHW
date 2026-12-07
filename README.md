@@ -2,7 +2,7 @@
 
 Unity 6 俯視角生存遊戲。玩家在無限延伸的基地中移動，武器自動攻擊附近敵人；透過擊殺獲取 EXP、升級武器並回復生命，生存滿 180 秒完成撤離。
 
-本說明更新日期：2026-11-30。遊戲直接更新既有場景與 Prefab，主場景仍是 `LastSignal_v02.unity`。
+本說明更新日期：2026-12-07。遊戲直接更新既有場景與 Prefab，主場景仍是 `LastSignal_v02.unity`。
 
 GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae107/unity3DHW>。下載後由 Unity Hub 開啟倉庫根目錄；Library、Temp 等快取會由 Unity 自動建立。
 
@@ -45,6 +45,20 @@ GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae10
 - 真正擊殺一隻敵人取得 1 EXP；敵人超出範圍或主動回收不發放 EXP。
 - 首次升級需要 5 EXP；後續需求為 `ceil(前一級需求 × 1.1)`，未用完的 EXP 保留。
 - 每次升級暫停戰鬥，從有效獎勵池隨機抽出最多三項，選一項後繼續。已移除原本自動增加射速與回復 18 生命的規則。
+
+### 12/07 新增：特殊能力架構、環繞彈幕與相對權重
+
+在原有九種獎勵外，新增「環繞彈幕」能力卡。取得後，新發射的子彈改為環繞玩家移動，保留既有傷害、碰撞與回池流程。預設半徑 2.4、角速度每秒 180 度、基礎存活時間 3.2 秒、高度 0.85；彈速加成作用於環繞角速度，壽命加成仍會乘上基礎存活時間。這些設定可在 `Rewards/OrbitAbility.asset` 調整。同類能力本局只能取得一次。
+
+每份實際加入 Rewards 的資產都有 `Weight`：0 不出現，正整數是相對抽選權重。首次整合設定一般九項各 10、環繞 1；重新執行整合工具會保留已調整的權重。抽選先篩選 CanApply、正權重與重複資產，再加權、不放回抽出最多三項。候選不足或全為 0 時仍沿用既有隱藏卡片／恢復時間的流程。
+
+權重不是固定出現百分比：例如只有權重 6、3、1 三項符合資格時，第一次抽到它們的機率是 60%、30%、10%；但三張卡片會把這三項全部抽出。實際出現率會隨滿血、槽位上限與已取得能力等條件改變。
+
+`PlayerAbilities` 管理能力 Runtime；`AbilityContext` 提供 Tick、IncomingDamage、ProjectileSpawned、DamageDealt 四種擴充點。傷害修正依訂閱順序套用；傷害事件只由已綁定玩家來源的投射物發布，包含實際傷害與擊殺結果。`IProjectileMovement` 提供 Begin／Step／End，可由能力替換原本 Linear 策略；回池時會 End 並清除策略、來源，避免重用污染。暫停與升級時能力停止更新，停用玩家能力、死亡、勝利及重開會解除訂閱並清理 Runtime。
+
+單獨提供的 `SpecialAbilityData.cs` 比壓縮檔版本新：它直接繼承 `UpgradeReward`，本專案依此整合，環繞能力資產可直接加入 Rewards。舊 `SpecialAbilityReward` 包裝接口也保留供相容使用。若透過包裝資產加入候選池，調整的是包裝資產的 Weight；不要把同一能力的 Data 與包裝同時加入。新增能力只需繼承 SpecialAbilityData、建立 Runtime 並訂閱通用事件，不需要在管理器或 Projectile 加入能力名稱判斷。
+
+來源：`2261207.zip` 的 Lesson01、`Lesson02_Weights.zip` 的 Lesson02、單獨的 `SpecialAbilityData.cs`。影片連結依使用者指示跳過，未據此新增或宣稱完成影片內容。
 
 ### 11/30 新增：可擴充獎勵池與圖示卡片
 
@@ -180,6 +194,11 @@ flowchart LR
 | `PlayerUpgradeStats` | 本局傷害／射程加成、攻擊間隔／彈速／壽命倍率及玩家屬性接口 |
 | `UpgradeReward` / `StatUpgradeReward` / `WeaponSlotUpgradeReward` | 可編輯獎勵資產、條件篩選與多型套用 |
 | `UpgradeRewardCard` | 圖示、標題、效果說明與按鈕綁定 |
+| `RewardWeightedPicker` | 累加相對權重、亂數落點與不放回抽選 |
+| `PlayerAbilities`／`AbilityContext`／`AbilityRuntime` | 本局能力取得、通用事件、傷害修正與生命週期 |
+| `SpecialAbilityData`／`SpecialAbilityReward` | 新版直接能力獎勵，以及舊版包裝接口 |
+| `IProjectileMovement`／`LinearProjectileMovement`／`OrbitProjectileMovement` | 可替換的投射物物理移動策略 |
+| `OrbitAbilityData` | 可調式環繞能力定義及獨立 Runtime |
 | `LevelUpRewardController` | 待選佇列、有效資產隨機抽選、卡片、暫停恢復及 Game Over 優先處理 |
 | `EnemyStatus`／`EnemyUnit` | 敵人生命、傷害入口、死亡事件 |
 | `EnemyMovement`／`EnemyAttackModule` | Rigidbody 追蹤、接觸傷害與冷卻，提供速度／傷害設定接口 |
@@ -240,18 +259,22 @@ hw1012/
 | Unity6_3D_20261109Time.pptx／zip | 生存計時器、死亡停表、MM:SS 顯示、事件解耦 |
 | Unity6_3D_20261123.pptx | 升級三選一、連升佇列、時間倍率恢復、傷害加成與結算優先 |
 | Unity6_3D_ExpandableRewards_Lesson.pptx / Code.zip / Part2.zip | 九種獎勵資產、隨機不重複三選一、武器槽位擴充、圖示卡片與擴充範例 |
+| 2261207.zip / SpecialAbilityData.cs | 通用能力 Runtime／事件與投射物策略、新版直接能力獎勵接口、環繞能力練習 |
+| Lesson02_Weights.zip | Reward Weight、正權重候選篩選、加權不放回與邊界流程 |
 
 ## 驗證與限制
 
-本次 Unity Play Mode 檢查共 146 項通過、0 項失敗（既有玩法回歸 107 項、11/30 獎勵擴充 39 項），涵蓋原有玩法、1～10 級敵人成長、物件池、計時，以及三選一按鈕、獨立加成、多級佇列、0.5 倍時間恢復、子彈傷害與死亡／勝利優先。新增獎勵測試包含 60 次子彈池重用，以及六個新增槽位的實際發射。
+12/7 最終 Unity Play Mode 驗證共 **193 項通過、0 項失敗**：原有玩法 107 項、11/30 獎勵 39 項、12/7 能力與權重 47 項。新增檢查涵蓋 6:3:1／等權重的固定種子抽樣觀察、零權重排除、重複取得限制、傷害修正順序、事件來源、移動策略替換與回池清理、環繞實際移動／碰撞、暫停、勝敗及重開。固定種子抽樣只驗證趨勢，不等於每局遊戲或三張卡片的精確出現率。
 
 測試證據：
 
 - `CourseGameVerification/PlayMode-results-v02.txt`：既有玩法回歸檢查。
 - `CourseGameVerification/Rewards1130-results.txt`：11/30 九種獎勵、圖示卡片、隨機抽選、槽位與武器加成檢查。
-- `CourseGameVerification/Runtime-errors-1130.txt`：本次 Play Mode 錯誤擷取。
+- `CourseGameVerification/Abilities1207-results.txt`：12/7 能力、環繞、權重與生命週期檢查。
+- `CourseGameVerification/Runtime-errors-1207.txt`：12/7 最終 Play Mode 與回歸測試的錯誤擷取。
 - `CourseGameVerification/Verification-summary-v02.md`：驗證範圍與限制。
-- `CourseGameVerification/Game-preview-v01.png`：11/30 隨機獎勵圖示卡片畫面；另已用滑鼠點選武器槽位，確認新增第三個槽位並恢復戰鬥。
+- `CourseGameVerification/Game-preview-v01.png`：12/7 含環繞能力的卡片畫面。
+- `CourseGameVerification/Orbit-preview-1207.png`：實際環繞彈幕遊戲畫面。視覺驗收透過 Editor 示範指令先提供一次 EXP 與包含環繞的三張卡片，使用滑鼠選取能力後觀察真實遊戲，不代表自然抽中率；示範不寫入最高擊殺紀錄，結束後已重開。
 
 驗證在目前 Windows 電腦上的 Unity Editor Play Mode 進行。成長測試透過實際 `PlayerExperience` 加入 EXP 升級；勝利路徑採縮短目標時間測試，不能當成完整 180 秒的難度平衡驗收。`Endurance-v01.txt`／`Endurance-v02.txt` 是 10/12 的歷史三分鐘測試，不能代表本次擴充版已完成三分鐘耐久測試。
 
@@ -264,5 +287,6 @@ hw1012/
 - EXP 門檻：修改玩家 `PlayerExperience.First Level Requirement`。後續成長比例由 PlayerExperience 控制。
 - 生成難度：調整 `EnemySpawner.SetDifficulty()`，與 EnemyGrowthModule 的能力成長分開。
 - 升級選項：編輯 Rewards 內的資產及控制器的 Rewards 清單；場景接線由 **Course Game → Apply November 30 expandable rewards** 直接更新既有場景。已存在的獎勵資產自訂數值會保留。
+- 12/7 能力與權重：使用 **Course Game → Apply December 7 abilities and weights** 更新現有場景。環繞資產位於 Rewards/OrbitAbility；其他獎勵的 Weight 直接在原資產編輯。再次套用不覆蓋自訂權重。
 - 障礙物：修改 Ground Prefab 的 ObstacleNode 候選清單、種子與邊界距離。
 - 重新接線：**Course Game → Apply November 9 lessons to current scene** 會直接更新目前主場景與敵人 Prefab，不另存新版本。**Build Last Signal v02** 會重新產生整個場景；一般場景美術調整後不要隨意執行重建。

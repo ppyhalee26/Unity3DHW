@@ -1,5 +1,5 @@
 Last Signal November 23 upgrade-choice verification
-2026-11-30T11:04:43
+2026-12-07T12:44:52
 PASS Session and GameManager initialized
 PASS Upgrade controller starts with hidden panel and no pending choices
 PASS Interactive upgrade UI has an EventSystem and raycaster

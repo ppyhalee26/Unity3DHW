@@ -600,6 +600,7 @@ GameObject:
   - component: {fileID: 133964185}
   - component: {fileID: 133964189}
   - component: {fileID: 133964190}
+  - component: {fileID: 133964191}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -752,6 +753,18 @@ MonoBehaviour:
   healthDelta: 20
   damageDelta: 2
   moveSpeedDelta: 0.5
+--- !u!114 &133964191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133964181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8811aceb2ce7c7b45a2e266c4f81bf59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
 --- !u!1 &140470363
 GameObject:
   m_ObjectHideFlags: 0
@@ -3289,6 +3302,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ec578928a58008d449f567746acfe65c, type: 2}
   - {fileID: 11400000, guid: b5dfb686fc31c444686a6e0c1993a839, type: 2}
   - {fileID: 11400000, guid: 6ea00ffb8a7e06e4a9cbf90398f2d80e, type: 2}
+  - {fileID: 11400000, guid: 83c42f1ccd9c35841a620b530f765a41, type: 2}
 --- !u!1001 &1176646146
 PrefabInstance:
   m_ObjectHideFlags: 0

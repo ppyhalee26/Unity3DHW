@@ -163,7 +163,13 @@ public sealed class WeaponSlot : MonoBehaviour
             return;
         }
 
-        projectileRigidbody.linearVelocity = direction * EffectiveProjectileSpeed;
+        projectile.SetMovement(new LinearProjectileMovement(direction * EffectiveProjectileSpeed));
+        var abilities = playerUpgradeStats ? playerUpgradeStats.Abilities : null;
+        if (abilities && abilities.isActiveAndEnabled)
+        {
+            projectile.BindOwner(abilities.Context);
+            abilities.Context.PublishProjectile(projectile, playerUpgradeStats.ProjectileSpeedMultiplier);
+        }
         ShotsFired++;
     }
 

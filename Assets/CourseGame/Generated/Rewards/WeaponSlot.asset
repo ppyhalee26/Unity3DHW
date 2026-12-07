@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotUpgradeReward
   title: "\u6B66\u5668\u69FD\u4F4D"
   icon: {fileID: 21300000, guid: 79d439f217c7a494d8200e4421ea998e, type: 3}
+  weight: 10

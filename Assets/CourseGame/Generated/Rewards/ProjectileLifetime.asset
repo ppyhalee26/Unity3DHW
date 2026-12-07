@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgradeReward
   title: "\u5B50\u5F48\u5B58\u6D3B\u6642\u9593"
   icon: {fileID: 21300000, guid: 1a5b6080cbb061a4098ec1f1a4cf7d11, type: 3}
+  weight: 10
   stat: 7
   delta: 20

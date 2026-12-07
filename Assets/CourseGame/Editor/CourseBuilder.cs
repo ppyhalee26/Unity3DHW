@@ -22,6 +22,7 @@ namespace CourseGame.Editor
         static string lastCommand = "";
         static bool verifyPending;
         static bool verify1130Pending;
+        static bool verify1207Pending;
         static bool endurancePending;
         static CourseBuilder()
         {
@@ -34,7 +35,7 @@ namespace CourseGame.Editor
         {
             if(type==LogType.Error || type==LogType.Exception || type==LogType.Assert)
             {
-                if(EditorApplication.isPlaying) File.AppendAllText(Evidence+"/Runtime-errors-1130.txt", DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
+                if(EditorApplication.isPlaying && File.Exists(Evidence+"/Runtime-errors-1207.txt")) File.AppendAllText(Evidence+"/Runtime-errors-1207.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 File.AppendAllText(Evidence+"/Runtime-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 if(EditorApplication.isPlaying)File.AppendAllText(Evidence+"/PlayMode-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
             }
@@ -42,6 +43,22 @@ namespace CourseGame.Editor
         static void Poll()
         {
             if(EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            if(EditorApplication.isPlaying && CourseSession.Instance && CourseSession.Instance.State==CourseSession.Phase.Welcome && SessionState.GetBool("Course1207DeathCheck",false))
+            {
+                SessionState.EraseBool("Course1207DeathCheck");
+                var s=CourseSession.Instance;s.VerificationRun=true;s.StartRun();
+                var abilities=s.player.GetComponent<PlayerAbilities>();var orbit=s.rewards.RewardPool.OfType<OrbitAbilityData>().Single();
+                orbit.TryApply(s.player.GetComponent<PlayerUpgradeStats>());s.player.AddExperience(5);s.player.TakeDamage(999);
+                bool clean=s.State==CourseSession.Phase.Defeat && abilities.ActiveCount==0 && !orbit.TryApply(s.player.GetComponent<PlayerUpgradeStats>()) && !s.rewards.Panel.activeSelf && Time.timeScale==0;
+                File.AppendAllText(Evidence+"/Abilities1207-results.txt",(clean?"PASS ":"FAIL ")+"Death cancels acquired ability, pending choices and further acquisition\nCOMPLETE\n");s.Restart();
+            }
+            if(EditorApplication.isPlaying && CourseSession.Instance && CourseSession.Instance.State==CourseSession.Phase.Welcome && SessionState.GetBool("Course1207RestartCheck",false))
+            {
+                SessionState.EraseBool("Course1207RestartCheck");var s=CourseSession.Instance;var stats=s.player.GetComponent<PlayerUpgradeStats>();
+                bool clean=stats.Abilities.ActiveCount==0 && stats.DamageBonus==0 && stats.ProjectileLifetimeMultiplier==1 && s.player.CurrentHealth==100 && s.Level==1 && s.rewards.RewardPool.Count==10 && s.player.GetComponentInChildren<WeaponSlotController>().SlotCount==2;
+                File.AppendAllText(Evidence+"/Abilities1207-results.txt",(clean?"PASS ":"FAIL ")+"Restart resets ability ownership, player bonuses, HP, level and slot count while retaining the weighted pool\n");
+                SessionState.SetBool("Course1207DeathCheck",true);s.Restart();
+            }
             if(EditorApplication.isPlaying && CourseSession.Instance && CourseSession.Instance.State==CourseSession.Phase.Welcome && SessionState.GetBool("CourseRewardDeathCheck",false))
             {
                 SessionState.EraseBool("CourseRewardDeathCheck");
@@ -71,6 +88,7 @@ namespace CourseGame.Editor
                 SessionState.SetBool("CourseRewardDeathCheck",true);
                 s.Restart();
             }
+            if(verify1207Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1207Pending=false; CourseSession.Instance.gameObject.AddComponent<CourseAbilitiesVerification>(); }
             if(verify1130Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1130Pending=false; CourseSession.Instance.gameObject.AddComponent<CourseRewardsVerification>(); }
             if(verifyPending && EditorApplication.isPlaying && CourseSession.Instance)
             {
@@ -92,6 +110,9 @@ namespace CourseGame.Editor
                 if(cmd=="build") Build();
                 else if(cmd=="apply1019") ApplyOctober19();
                 else if(cmd=="apply1109") ApplyNovember9();
+                else if(cmd=="apply1207") CourseDecember7Builder.Apply();
+                else if(cmd=="demo1207") CourseDecember7Builder.Demo();
+                else if(cmd=="verify1207") { File.WriteAllText(Evidence+"/Runtime-errors-1207.txt", "December 7 Play Mode runtime error capture\n"); verify1207Pending=true; if(!EditorApplication.isPlaying) { Open(); EditorApplication.isPlaying=true; } }
                 else if(cmd=="apply1130") CourseNovember30Builder.Apply();
                 else if(cmd=="verify1130") { File.WriteAllText(Evidence+"/Runtime-errors-1130.txt", "November 30 Play Mode runtime error capture\n"); verify1130Pending=true; if(!EditorApplication.isPlaying) { Open(); EditorApplication.isPlaying=true; } }
                 else if(cmd=="apply1123") ApplyNovember23();
@@ -284,6 +305,7 @@ namespace CourseGame.Editor
             ApplyOctober19();
             ApplyNovember9();
             CourseNovember30Builder.Apply();
+            CourseDecember7Builder.Apply();
         }
         [MenuItem("Course Game/Apply November 23 upgrade choices")]
         public static void ApplyNovember23()
