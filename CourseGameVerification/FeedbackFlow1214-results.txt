@@ -1,0 +1,43 @@
+December 14 combat feedback and complete game-flow verification
+2026-12-14T10:27:24
+PASS Native flow controller starts with hidden pause and result panels
+PASS Build Profiles starts with Title and includes the existing gameplay scene
+PASS Official DOTween core creates an active tween successfully
+PASS Pooled enemy is wired to real renderer, TMP damage-number and death-visual prefabs
+PASS Nonlethal feedback reports the actual health loss
+PASS Nonlethal hit immediately flashes the instance material white
+PASS Nonlethal hit creates one number and no death clone
+PASS Damage number rises and fades using DOTween
+PASS World-space number faces the active camera
+PASS A repeated hit restarts the flash without stacking old tweens
+PASS Flash returns exactly to its original color
+PASS Zero and negative damage create no feedback
+PASS Pool recycle cancels flash and restores color without awarding a kill or EXP
+PASS Sixty pooled enemy reuses retain original color and cancel hit tweens
+PASS Completed damage-number tweens destroy their temporary objects
+PASS Lethal damage reports capped remaining HP before the death event
+PASS Enemy returns immediately to pool while an independent death visual remains active
+PASS One authoritative kill count and one EXP reward are preserved
+PASS Lethal floating number displays actual damage rather than overkill input
+PASS Death substitute contains no AI, combat unit, collision or physics body
+PASS Optional death fade uses a transparent URP material
+PASS Death clone shrinks and fades independently of the recycled enemy
+PASS Native pause freezes the shared survival timer and battle phase
+PASS Combat feedback tweens freeze during pause
+PASS Native Resume continues battle and temporary feedback completes cleanup
+PASS Repeated damage on an already dead enemy cannot award another kill
+PASS Native pause/resume preserves a non-default time scale
+PASS Native flow cannot bypass upgrade selection or overlap its pause panel
+PASS Upgrade completion restores battle with native flow installed
+PASS Death prioritizes native results over manual pause and upgrades
+PASS Native result text reports the shared survival time and authoritative kill count
+PASS Result time remains frozen and cannot be resumed
+PASS Result Restart reloads a clean run and starts battle automatically
+PASS Return to title unloads combat systems and restores time scale
+PASS Title start button has one persistent callback and a real EventSystem
+PASS Title Start Game loads the existing gameplay scene and starts the single survival timer
+PASS Pause Restart creates a clean active run
+PASS Victory uses the same native result panel and preserves the result pause
+PASS Result Return Title leaves no stale game manager or auto-start request
+TOTAL 39 PASS, 0 FAIL
+COMPLETE

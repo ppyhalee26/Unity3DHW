@@ -1,0 +1,68 @@
+{
+  "source": "https://dotween.demigiant.com/downloads/DOTween_1_3_045.zip",
+  "cached_archive_sha256": "32eba5c48520a541775d00cb396e18975b83587ba79175dbb878d753725ba5d9",
+  "runtime_dll_sha256": "c51b065925bb37c308f9a05a776cdf09f49a97a6f7c2393b4fb3b3f01c045232",
+  "integration": "Official core DLL, XML and Modules; no self-deleting editor upgrade bootstrap. Initialized by game code.",
+  "files": [
+    {
+      "path": "DOTween.dll",
+      "sha256": "c51b065925bb37c308f9a05a776cdf09f49a97a6f7c2393b4fb3b3f01c045232",
+      "matches_archive": true
+    },
+    {
+      "path": "DOTween.XML",
+      "sha256": "fcc00f425967e04c71043cf4aa1b87233988bfb3b45333cea97c281ebd866cf5",
+      "matches_archive": true
+    },
+    {
+      "path": "readme.txt",
+      "sha256": "750732579f45bb70c42a3906b38038e9c991010bcb5816fca1b3aebd30e967d4",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleAudio.cs",
+      "sha256": "4352a6a6fe6deecf3ee1c61187f7dd608f70d5ce6033b3c579f69f23c1277f16",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleEPOOutline.cs",
+      "sha256": "b31faa9d2d8c3f00721dc21d680dbd107abf66716bcc754cb721e4995ee022b9",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModulePhysics.cs",
+      "sha256": "26678b87b7fc1a56441910a12aef1647558dc83feb94604d588c4369c690fc81",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModulePhysics2D.cs",
+      "sha256": "7f3dd38cb0ac650de48028ac3d2600c4ea3afb9452a4ccccbd1d6fbf5b7deb82",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleSprite.cs",
+      "sha256": "008b0398dc3235220aa9ec9f025d7fda51e935544249829d828eef935c29f578",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleUI.cs",
+      "sha256": "24a9c989ce632168827b57290b7f30132bf2e3dd119edb180546ae7ce13a340e",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleUIToolkit.cs",
+      "sha256": "6a8d50769554305b9294cb89b40e3ef88bbd44b59ce494a8c8afc9759426258d",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleUnityVersion.cs",
+      "sha256": "26126010ad8b836b74ebe7524baccd6d4cc04da4064cd840e92d4060194cf71d",
+      "matches_archive": true
+    },
+    {
+      "path": "Modules/DOTweenModuleUtils.cs",
+      "sha256": "6a21fe7335a3626180e5c5342d8a19946de647ba3666fdfc4713c84fdfcc4609",
+      "matches_archive": true
+    }
+  ]
+}

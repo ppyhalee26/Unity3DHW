@@ -23,6 +23,7 @@ namespace CourseGame.Editor
         static bool verifyPending;
         static bool verify1130Pending;
         static bool verify1207Pending;
+        static bool verify1214Pending;
         static bool endurancePending;
         static CourseBuilder()
         {
@@ -35,7 +36,8 @@ namespace CourseGame.Editor
         {
             if(type==LogType.Error || type==LogType.Exception || type==LogType.Assert)
             {
-                if(EditorApplication.isPlaying && File.Exists(Evidence+"/Runtime-errors-1207.txt")) File.AppendAllText(Evidence+"/Runtime-errors-1207.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
+                if(EditorApplication.isPlaying && File.Exists(Evidence+"/Runtime-errors-1214.txt")) File.AppendAllText(Evidence+"/Runtime-errors-1214.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
+                if(EditorApplication.isPlaying && !File.Exists(Evidence+"/Runtime-errors-1214.txt") && File.Exists(Evidence+"/Runtime-errors-1207.txt")) File.AppendAllText(Evidence+"/Runtime-errors-1207.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 File.AppendAllText(Evidence+"/Runtime-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
                 if(EditorApplication.isPlaying)File.AppendAllText(Evidence+"/PlayMode-errors-v01.txt",DateTime.Now.ToString("s")+" "+message+"\n"+stack+"\n");
             }
@@ -88,6 +90,7 @@ namespace CourseGame.Editor
                 SessionState.SetBool("CourseRewardDeathCheck",true);
                 s.Restart();
             }
+            if(verify1214Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1214Pending=false; new GameObject("Course1214Verification").AddComponent<CourseFeedbackFlowVerification>(); }
             if(verify1207Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1207Pending=false; CourseSession.Instance.gameObject.AddComponent<CourseAbilitiesVerification>(); }
             if(verify1130Pending && EditorApplication.isPlaying && CourseSession.Instance) { verify1130Pending=false; CourseSession.Instance.gameObject.AddComponent<CourseRewardsVerification>(); }
             if(verifyPending && EditorApplication.isPlaying && CourseSession.Instance)
@@ -110,6 +113,9 @@ namespace CourseGame.Editor
                 if(cmd=="build") Build();
                 else if(cmd=="apply1019") ApplyOctober19();
                 else if(cmd=="apply1109") ApplyNovember9();
+                else if(cmd=="apply1214") CourseDecember14Builder.Apply();
+                else if(cmd=="verify1214") { File.WriteAllText(Evidence+"/Runtime-errors-1214.txt", "December 14 Play Mode runtime error capture\n"); verify1214Pending=true; if(!EditorApplication.isPlaying) { Open(); EditorApplication.isPlaying=true; } }
+                else if(cmd=="title") { if(EditorApplication.isPlaying) CourseSession.Instance.flow.ReturnToTitle(); else EditorSceneManager.OpenScene(CourseDecember14Builder.TitlePath); }
                 else if(cmd=="apply1207") CourseDecember7Builder.Apply();
                 else if(cmd=="demo1207") CourseDecember7Builder.Demo();
                 else if(cmd=="verify1207") { File.WriteAllText(Evidence+"/Runtime-errors-1207.txt", "December 7 Play Mode runtime error capture\n"); verify1207Pending=true; if(!EditorApplication.isPlaying) { Open(); EditorApplication.isPlaying=true; } }
@@ -306,6 +312,7 @@ namespace CourseGame.Editor
             ApplyNovember9();
             CourseNovember30Builder.Apply();
             CourseDecember7Builder.Apply();
+            CourseDecember14Builder.Apply();
         }
         [MenuItem("Course Game/Apply November 23 upgrade choices")]
         public static void ApplyNovember23()

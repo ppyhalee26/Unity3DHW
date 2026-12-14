@@ -1,5 +1,5 @@
 December 7 abilities, projectile strategies and weighted rewards
-2026-12-07T12:44:10
+2026-12-14T10:26:09
 PASS Player has the generic ability manager and no acquired ability on start
 PASS Existing nine rewards and one orbit reward share the connected pool
 PASS Migrated ordinary rewards use weight 10 and orbit uses weight 1

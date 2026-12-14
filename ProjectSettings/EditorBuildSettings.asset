@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/CourseGame/Generated/Title.unity
+    guid: a80b3aa1e10f97c4a89732ce1e04e30a
+  - enabled: 1
     path: Assets/CourseGame/Generated/LastSignal_v02.unity
     guid: a4922ec039835ea41bb90d04cdc957cf
   - enabled: 1

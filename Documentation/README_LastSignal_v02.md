@@ -1,6 +1,6 @@
 # 最後訊號 Last Signal v02
 
-完整且最新的專案說明請見 [`../README.md`](../README.md)。12/7 已加入特殊能力架構、可調式環繞彈幕及加權抽選；原有九種獎勵、圖示卡片與最多八個武器槽位保留。目前主場景仍為 LastSignal_v02。
+完整且最新的專案說明請見 [`../README.md`](../README.md)。12/14 加入受擊閃白、TMP 傷害數字、獨立死亡替身與原生 Title／暫停／結果流程；12/7 能力、權重與既有玩法保留。目前戰鬥場景仍為 LastSignal_v02，完整入口為 Generated/Title.unity。
 
 專案：`C:\Users\User\Documents\GPT6 for unity\hw1012`
 

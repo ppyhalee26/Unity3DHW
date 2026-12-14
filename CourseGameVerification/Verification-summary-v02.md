@@ -1,4 +1,12 @@
-# Last Signal v02 verification - December 7 update
+# Last Signal v02 verification - December 14 update
+
+- Current final Editor verification on December 14, 2026: **232 PASS, 0 FAIL**. Core gameplay: 107; November 30 rewards: 39; December 7 abilities/weights: 47; December 14 feedback/flow: 39. All four suites completed on the integrated December 14 code.
+- `Runtime-errors-1214.txt` contains only its capture header: no captured runtime errors, exceptions or assertions during the final four suites and native mouse smoke. Compilation can still report an obsolete ImportPackage API warning; this is not a claim of zero compiler warnings.
+- New checks cover actual/capped damage event ordering, DOTween flash and material restoration, 60 enemy pool reuses, world TMP numbers with rising/fading/billboarding, independent transparent shrinking death visuals, frozen feedback during pause, upgrade guards, single kill count, result time/kills, native buttons, scene reload cleanup, and Title start/return.
+- Native mouse smoke: clicked Title Start, observed gameplay; Escape did not dismiss an active upgrade choice; clicked a damage upgrade and observed gameplay resume; paused and clicked Return Title, returning to the ready title screen.
+- Build scene order: Title first, existing LastSignal_v02 second. Gameplay scene was updated in place; Title is a distinct lesson feature, not a duplicate gameplay version.
+- Current visual evidence: `Feedback-preview-1214.png`, `Result-preview-1214.png`, `Title-preview-1214.png`. Aggregate machine-readable evidence is `Validation1214-summary.json`.
+- No new full 180-second endurance run or standalone build was performed. The December 7 and earlier entries below are retained as historical scope notes.
 
 - Scene: `Assets/CourseGame/Generated/LastSignal_v02.unity`
 - Unity: 6000.6.2f1, open hw1012 editor.

@@ -54,6 +54,7 @@ namespace CourseGame
                 Text(new Rect(390,771,660,27),s.Notice,19,Color.white,TextAnchor.MiddleCenter);
             }
             if(s.State==CourseSession.Phase.Playing) { GUI.matrix=Matrix4x4.identity; return; }
+            if(s.flow && s.flow.enabled && s.State != CourseSession.Phase.Welcome) { GUI.matrix=Matrix4x4.identity; return; }
             Fill(new Rect(0,0,1440,900),new Color(.025f,.025f,.06f,.69f));
             Panel(new Rect(385,185,670,530));
             Fill(new Rect(385,185,670,5),Accent);

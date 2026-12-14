@@ -2,7 +2,7 @@
 
 Unity 6 俯視角生存遊戲。玩家在無限延伸的基地中移動，武器自動攻擊附近敵人；透過擊殺獲取 EXP、升級武器並回復生命，生存滿 180 秒完成撤離。
 
-本說明更新日期：2026-12-07。遊戲直接更新既有場景與 Prefab，主場景仍是 `LastSignal_v02.unity`。
+本說明更新日期：2026-12-14。遊戲直接更新既有戰鬥場景與 Prefab，戰鬥主場景仍是 `LastSignal_v02.unity`，並新增教材要求的獨立 `Title.unity` 開始場景。
 
 GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae107/unity3DHW>。下載後由 Unity Hub 開啟倉庫根目錄；Library、Temp 等快取會由 Unity 自動建立。
 
@@ -14,14 +14,14 @@ GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae10
 | Unity Editor | `6000.6.2f1`（Unity 6.6） |
 | 模板／渲染 | Universal 3D／URP 17.6.0 |
 | 輸入 | Input System 1.20.0 |
-| UI | uGUI 2.6.0，Canvas、Slider、Legacy Text，選單另使用 IMGUI |
+| UI | uGUI 2.6.0：Title、暫停、結果、升級與 HUD；傷害數字使用 TMP；直接開戰鬥場景的歡迎畫面保留 IMGUI |
 | 主場景 | `Assets/CourseGame/Generated/LastSignal_v02.unity` |
 
 1. 由 Unity Hub 開啟 `hw1012`，使用上述 Editor 版本。
 2. 開啟主場景，或使用 **Course Game → Open Last Signal**。
-3. 按 Unity 的 Play，點擊 Game 畫面，再按 Enter 或畫面上的「開始演練」。
+3. 完整流程請開啟 `Assets/CourseGame/Generated/Title.unity`，按 Play，再按「開始遊戲」；會載入既有戰鬥場景並自動開始。直接從戰鬥場景 Play 時，仍保留原本的歡迎畫面，按 Enter／「開始演練」即可。
 
-`Assets/Scenes/SampleScene.unity` 與早期 `LastSignal_v01.unity` 保留供參考；目前的完整玩法請使用 v02。Build Settings 的第一個場景是 v02。
+`Assets/Scenes/SampleScene.unity` 與早期 `LastSignal_v01.unity` 保留供參考；目前戰鬥玩法請使用 v02。Build Profiles 第一個場景是 Title，第二個是 v02；其他歷史場景保留。
 
 ## 操作與目標
 
@@ -45,6 +45,18 @@ GitHub：<https://github.com/ppyhalee26/Unity3DHW>、<https://github.com/Kasae10
 - 真正擊殺一隻敵人取得 1 EXP；敵人超出範圍或主動回收不發放 EXP。
 - 首次升級需要 5 EXP；後續需求為 `ceil(前一級需求 × 1.1)`，未用完的 EXP 保留。
 - 每次升級暫停戰鬥，從有效獎勵池隨機抽出最多三項，選一項後繼續。已移除原本自動增加射速與回復 18 生命的規則。
+
+### 12/14 新增：戰鬥打擊感與完整遊戲流程
+
+`EnemyUnit.Damaged(amount, lethal)` 在死亡事件前發送，顯示實際扣血，包含剩餘生命上限。`EnemyHitFeedback` 讓敵人材質閃白後恢復；傷害數字使用世界座標 TextMeshPro，朝向鏡頭、上飄並淡出。致死時先生成獨立純視覺替身，再讓敵人正常回池；替身以 DOTween 縮小、透明淡出並銷毀，不含 AI、血量、Collider 或 Rigidbody。
+
+預設 Flash Duration 0.12 秒、Number Offset Y=1.5、數字 Duration 0.65 秒／Rise=1、死亡演出 0.3 秒。兩個敵人 Prefab 都已接線；每個敵人使用自己的閃白材質，回池時取消 Tween 並恢復原色，不修改共享材質。暫停及升級暫停期間，這些演出也會停止。
+
+Title 使用原生 uGUI「開始遊戲」按鈕；遊戲中的 ESC 暫停面板提供繼續、重新開始、返回標題。勝利或死亡的結算面板顯示存活時間、擊殺數與等級，可重玩或返回 Title。`CourseSession` 仍是唯一的階段／時間控制，`GameFlowController` 只連接教材面板與場景操作；結果時間沿用 SurvivalTimer，不另外累加第二份計時。升級時不得用暫停／繼續跳過選擇。GameManager.KillCount 是擊殺唯一來源，CourseSession 與結果畫面讀取同一數值；有效擊殺仍只給一次 EXP。
+
+原生「重新開始」會載入乾淨的戰鬥場景並自動開局；直接按 R 的原有流程仍會重載回歡迎畫面。返回標題後再開始，血量、經驗、加成、能力、擊殺與新增槽位都重新初始化。
+
+DOTween 1.3.045 使用工作區既有官方下載快取，驗證來源與 SHA-256 後加入 Core Runtime DLL 及隨附 Modules，由 GameFlow 啟動時初始化；未加入會自動刪除升級檔的 Editor Bootstrap。套件與文字資源來源見 `Documentation/DOTween1214-integrity.json` 及 `Assets/Plugins/DOTween/readme.txt`。TMP Essentials 由專案既有 uGUI 套件匯入。
 
 ### 12/07 新增：特殊能力架構、環繞彈幕與相對權重
 
@@ -199,6 +211,8 @@ flowchart LR
 | `SpecialAbilityData`／`SpecialAbilityReward` | 新版直接能力獎勵，以及舊版包裝接口 |
 | `IProjectileMovement`／`LinearProjectileMovement`／`OrbitProjectileMovement` | 可替換的投射物物理移動策略 |
 | `OrbitAbilityData` | 可調式環繞能力定義及獨立 Runtime |
+| `EnemyHitFeedback`／`DamageNumber`／`DeathVisual` | 實扣血事件、閃白、TMP 浮字與獨立死亡演出 |
+| `TitleMenu`／`GameFlowController` | 原生 UI 與 Title／戰鬥場景切換；沿用 CourseSession 控制時間與階段 |
 | `LevelUpRewardController` | 待選佇列、有效資產隨機抽選、卡片、暫停恢復及 Game Over 優先處理 |
 | `EnemyStatus`／`EnemyUnit` | 敵人生命、傷害入口、死亡事件 |
 | `EnemyMovement`／`EnemyAttackModule` | Rigidbody 追蹤、接觸傷害與冷卻，提供速度／傷害設定接口 |
@@ -261,17 +275,23 @@ hw1012/
 | Unity6_3D_ExpandableRewards_Lesson.pptx / Code.zip / Part2.zip | 九種獎勵資產、隨機不重複三選一、武器槽位擴充、圖示卡片與擴充範例 |
 | 2261207.zip / SpecialAbilityData.cs | 通用能力 Runtime／事件與投射物策略、新版直接能力獎勵接口、環繞能力練習 |
 | Lesson02_Weights.zip | Reward Weight、正權重候選篩選、加權不放回與邊界流程 |
+| 20261214 L1.7z / Lesson03.pptx | Damaged 事件、DOTween 閃白、TMP 傷害數字與獨立死亡替身 |
+| 20261214 L2.7z / Lesson05.pptx | Title、原生暫停／結果面板、唯一擊殺計數、重玩與返回標題 |
 
 ## 驗證與限制
 
-12/7 最終 Unity Play Mode 驗證共 **193 項通過、0 項失敗**：原有玩法 107 項、11/30 獎勵 39 項、12/7 能力與權重 47 項。新增檢查涵蓋 6:3:1／等權重的固定種子抽樣觀察、零權重排除、重複取得限制、傷害修正順序、事件來源、移動策略替換與回池清理、環繞實際移動／碰撞、暫停、勝敗及重開。固定種子抽樣只驗證趨勢，不等於每局遊戲或三張卡片的精確出現率。
+12/14 四組 Editor 檢查合計 **232 項通過、0 項失敗**。新增回饋與完整流程共 39 項，涵蓋實際扣血事件順序、連續閃白、60 次敵人回池復原、TMP 浮字、獨立死亡演出、暫停時間與 Tween、原生按鈕、跨場景重玩、Title 返回與重新開局。原有玩法 107 項、獎勵 39 項、能力／權重 47 項亦重新通過；最終範圍與限制見 `CourseGameVerification/Validation1214-summary.json`。實際滑鼠另確認標題開始、選擇升級及暫停返回標題。
+
+能力／權重的固定種子抽樣只驗證趨勢，不等於每局遊戲或三張卡片的精確出現率。流程的勝利路徑使用既有短計時／直接結果路徑驗收，不代表重新完成三分鐘難度驗收。
 
 測試證據：
 
 - `CourseGameVerification/PlayMode-results-v02.txt`：既有玩法回歸檢查。
 - `CourseGameVerification/Rewards1130-results.txt`：11/30 九種獎勵、圖示卡片、隨機抽選、槽位與武器加成檢查。
 - `CourseGameVerification/Abilities1207-results.txt`：12/7 能力、環繞、權重與生命週期檢查。
-- `CourseGameVerification/Runtime-errors-1207.txt`：12/7 最終 Play Mode 與回歸測試的錯誤擷取。
+- `CourseGameVerification/FeedbackFlow1214-results.txt`：12/14 戰鬥回饋與跨場景完整流程檢查。
+- `CourseGameVerification/Runtime-errors-1214.txt`：12/14 最終 Play Mode 與回歸測試的錯誤擷取。
+- `CourseGameVerification/Title-preview-1214.png`、`Result-preview-1214.png`、`Feedback-preview-1214.png`：實際 Editor 畫面證據。
 - `CourseGameVerification/Verification-summary-v02.md`：驗證範圍與限制。
 - `CourseGameVerification/Game-preview-v01.png`：12/7 含環繞能力的卡片畫面。
 - `CourseGameVerification/Orbit-preview-1207.png`：實際環繞彈幕遊戲畫面。視覺驗收透過 Editor 示範指令先提供一次 EXP 與包含環繞的三張卡片，使用滑鼠選取能力後觀察真實遊戲，不代表自然抽中率；示範不寫入最高擊殺紀錄，結束後已重開。
@@ -288,5 +308,6 @@ hw1012/
 - 生成難度：調整 `EnemySpawner.SetDifficulty()`，與 EnemyGrowthModule 的能力成長分開。
 - 升級選項：編輯 Rewards 內的資產及控制器的 Rewards 清單；場景接線由 **Course Game → Apply November 30 expandable rewards** 直接更新既有場景。已存在的獎勵資產自訂數值會保留。
 - 12/7 能力與權重：使用 **Course Game → Apply December 7 abilities and weights** 更新現有場景。環繞資產位於 Rewards/OrbitAbility；其他獎勵的 Weight 直接在原資產編輯。再次套用不覆蓋自訂權重。
+- 12/14 戰鬥回饋與流程：使用 **Course Game → Apply December 14 feedback and game flow** 接線。TMP 傷害數字與兩種死亡替身在 Generated/Prefabs；EnemyHitFeedback 參數位於原敵人 Prefab。流程控制器位於永遠啟用的 GameFlow，面板位於 GameFlowCanvas。
 - 障礙物：修改 Ground Prefab 的 ObstacleNode 候選清單、種子與邊界距離。
 - 重新接線：**Course Game → Apply November 9 lessons to current scene** 會直接更新目前主場景與敵人 Prefab，不另存新版本。**Build Last Signal v02** 會重新產生整個場景；一般場景美術調整後不要隨意執行重建。

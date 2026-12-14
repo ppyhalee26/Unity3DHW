@@ -24,6 +24,7 @@ public sealed class GameManager : MonoBehaviour
 
     public PlayerUnit Player => player;
     public int EnemyCount => enemies.Count;
+    public int KillCount { get; private set; }
     public bool IsGameOver { get; private set; }
     public event Action GameOverStarted;
 
@@ -107,6 +108,7 @@ public sealed class GameManager : MonoBehaviour
             return;
         }
 
+        KillCount++;
         player.AddExperience(ExperiencePerEnemy);
         Debug.Log($"擊殺 {enemy.name}，獲得 {ExperiencePerEnemy} EXP。", this);
     }

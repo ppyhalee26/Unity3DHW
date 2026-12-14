@@ -365,6 +365,7 @@ GameObject:
   - component: {fileID: 1565680845627810790}
   - component: {fileID: 3445284626899252255}
   - component: {fileID: 3974152771812549869}
+  - component: {fileID: 4004807508304555272}
   m_Layer: 0
   m_Name: EnemyFemale_v01
   m_TagString: Enemy
@@ -566,6 +567,24 @@ MonoBehaviour:
   healthDelta: 5
   damageDelta: 1
   moveSpeedDelta: 0.2
+--- !u!114 &4004807508304555272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6565047039968096954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4765437efdf09541a948ca11396c838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  targetRenderer: {fileID: 2599706146450148677}
+  damageNumberPrefab: {fileID: 6891997373789444477, guid: 2448a49b21adb164e8bf40e6a7dea7dd, type: 3}
+  deathVisualPrefab: {fileID: 4900852421629639332, guid: 4e45a953707380546a083533c2392047, type: 3}
+  numberOffset: {x: 0, y: 1.5, z: 0}
+  flashDuration: 0.12
+  colorProperty: _BaseColor
 --- !u!1001 &5159204629122026846
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -661,6 +680,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!137 &2599706146450148677 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2049929814205202405, guid: a5d1f6981f5004149a836e7c4171fb3e, type: 3}
+  m_PrefabInstance: {fileID: 5159204629122026846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4617197028217449141 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a5d1f6981f5004149a836e7c4171fb3e, type: 3}

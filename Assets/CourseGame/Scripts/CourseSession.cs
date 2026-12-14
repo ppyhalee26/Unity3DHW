@@ -16,7 +16,8 @@ namespace CourseGame
         public SurvivalTimer survivalTimer;
         public Phase State { get; private set; } = Phase.Welcome;
         public float Elapsed => survivalTimer != null ? survivalTimer.ElapsedSeconds : 0f;
-        public int Kills { get; private set; }
+        public int Kills => GameManager.Instance ? GameManager.Instance.KillCount : 0;
+        public GameFlowController flow;
         public int Level => player != null ? player.Level : 1;
         public LevelUpRewardController rewards;
         float pausedTimeScale = 1f;
@@ -86,7 +87,6 @@ namespace CourseGame
         public void RegisterKill(Vector3 position)
         {
             if (State != Phase.Playing) return;
-            Kills++;
             if (!Muted && Time.unscaledTime >= nextSound) { audioSource.PlayOneShot(hitSound); nextSound = Time.unscaledTime + .09f; }
         }
         public void NotifyRewardChosen(PlayerUpgradeType type)

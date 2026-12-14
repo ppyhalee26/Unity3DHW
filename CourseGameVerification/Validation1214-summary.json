@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "unity": "6000.6.2f1",
+  "scope": "Windows Unity Editor Play Mode",
+  "build_scenes": ["Assets/CourseGame/Generated/Title.unity", "Assets/CourseGame/Generated/LastSignal_v02.unity"],
+  "suites": [
+    {"file": "PlayMode-results-v02.txt", "pass": 107, "fail": 0, "complete": true},
+    {"file": "Rewards1130-results.txt", "pass": 39, "fail": 0, "complete": true},
+    {"file": "Abilities1207-results.txt", "pass": 47, "fail": 0, "complete": true},
+    {"file": "FeedbackFlow1214-results.txt", "pass": 39, "fail": 0, "complete": true}
+  ],
+  "total_pass": 232,
+  "total_fail": 0,
+  "runtime_error_capture": {"file": "Runtime-errors-1214.txt", "captured_errors": 0},
+  "native_mouse_smoke": ["Title Start loads active gameplay", "Escape preserves an active upgrade choice", "Damage reward closes upgrade and resumes gameplay", "Pause Return Title returns to ready title"],
+  "screenshots": ["Feedback-preview-1214.png", "Result-preview-1214.png", "Title-preview-1214.png"],
+  "limitations": ["No new standalone build", "No fresh full 180-second endurance run", "No mobile or controller verification", "Obsolete ImportPackage API compiler warning may remain"]
+}

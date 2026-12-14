@@ -12,6 +12,7 @@ public sealed class EnemyUnit : MonoBehaviour
     private bool deathNotified;
 
     public event Action<EnemyUnit> Died;
+    public event Action<float, bool> Damaged;
 
     public Transform Transform => transform;
 
@@ -36,6 +37,7 @@ public sealed class EnemyUnit : MonoBehaviour
         }
 
         float actualDamage = status.TakeDamage(damage);
+        if (actualDamage > 0) Damaged?.Invoke(actualDamage, IsDead);
 
         TryNotifyDeath();
 

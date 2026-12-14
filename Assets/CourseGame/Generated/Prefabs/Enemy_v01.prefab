@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 9092146038669426412}
   - component: {fileID: 1579518667724636660}
   - component: {fileID: 2157223526371193448}
+  - component: {fileID: 5013886249846191432}
   m_Layer: 0
   m_Name: Enemy_v01
   m_TagString: Enemy
@@ -438,6 +439,24 @@ MonoBehaviour:
   healthDelta: 5
   damageDelta: 1
   moveSpeedDelta: 0.2
+--- !u!114 &5013886249846191432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7054943672740883833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4765437efdf09541a948ca11396c838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  targetRenderer: {fileID: 6151812669985035400}
+  damageNumberPrefab: {fileID: 6891997373789444477, guid: 2448a49b21adb164e8bf40e6a7dea7dd, type: 3}
+  deathVisualPrefab: {fileID: 6723949918504197190, guid: 69b5da9204048364e805c8737b4705fb, type: 3}
+  numberOffset: {x: 0, y: 1.5, z: 0}
+  flashDuration: 0.12
+  colorProperty: _BaseColor
 --- !u!1 &8665207041133181513
 GameObject:
   m_ObjectHideFlags: 0
@@ -637,6 +656,11 @@ PrefabInstance:
 --- !u!4 &3555653250832724856 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a5d1f6981f5004149a836e7c4171fb3e, type: 3}
+  m_PrefabInstance: {fileID: 3950376737621513363}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &6151812669985035400 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2049929814205202405, guid: a5d1f6981f5004149a836e7c4171fb3e, type: 3}
   m_PrefabInstance: {fileID: 3950376737621513363}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8994670178501790597 stripped
